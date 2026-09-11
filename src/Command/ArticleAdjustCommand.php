@@ -4,12 +4,24 @@
 
 namespace App\Command;
 
+use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
+use Symfony\Component\Routing\RouterInterface;
+use Symfony\Component\HttpKernel\KernelInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Filesystem\Filesystem;
+use Doctrine\ORM\EntityManagerInterface;
+use Cocur\Slugify\SlugifyInterface;
+use Sylius\Bundle\ThemeBundle\Context\SettableThemeContext;
+use Sylius\Bundle\ThemeBundle\Repository\ThemeRepositoryInterface;
+use TeiEditionBundle\Utils\ImageMagick\ImageMagickProcessor;
+use TeiEditionBundle\Utils\Xsl\XsltProcessor;
+use TeiEditionBundle\Utils\XmlFormatter\XmlFormatter;
+use League\CommonMark\ConverterInterface;
 
 /**
  * Insert information from Admin-Database into manually created TEI.
@@ -19,6 +31,42 @@ class ArticleAdjustCommand extends BaseCommand
     protected $NAMESPACE_PREFIXES = [
         'tgn' => 'http://vocab.getty.edu/tgn/',
     ];
+
+
+    public function __construct(
+        EntityManagerInterface $em,
+        KernelInterface $kernel,
+        RouterInterface $router,
+        TranslatorInterface $translator,
+        SlugifyInterface $slugify,
+        ParameterBagInterface $params,
+        ThemeRepositoryInterface $themeRepository,
+        SettableThemeContext $themeContext,
+        ?string $siteTheme,
+        ImageMagickProcessor $imagickProcessor,
+        XsltProcessor $xsltProcessor,
+        XmlFormatter $formatter,
+        ?string $publicDir,
+        \Doctrine\DBAL\Connection $dbconnAdmin,
+        protected ConverterInterface $markdownConverter
+    ) {
+        parent::__construct(
+            $em,
+            $kernel,
+            $router,
+            $translator,
+            $slugify,
+            $params,
+            $themeRepository,
+            $themeContext,
+            $siteTheme,
+            $imagickProcessor,
+            $xsltProcessor,
+            $formatter,
+            $publicDir,
+            $dbconnAdmin
+        );
+    }
 
     protected function configure(): void
     {
@@ -433,6 +481,33 @@ class ArticleAdjustCommand extends BaseCommand
         return $data;
     }
 
+    /**
+     * Transform plain text to TEI format.
+     * Currently used for licence attribution, which may contain MinimalMark formatting.
+     * TODO: consider moving this to a service class if it is needed elsewhere
+     *
+     * @param string $plainText
+     * @return string
+     */
+    public function plainToTeiTransformer(string $plainText): string
+    {
+        // Convert plain text to TEI format using the Markdown converter
+        $html = $this->markdownConverter->convert($plainText);
+
+        // currently, the only tags are <p>, <a>, <em>, <strong> so we can use preg_replace to convert them to TEI tags
+        $tei = preg_replace([
+            '/<a href="(.*?)">(.*?)<\/a>/s', // <a href="...">...</a>
+            '/<em>(.*?)<\/em>/s', // <em>...</em>
+            '/<strong>(.*?)<\/strong>/s', // <strong>...</strong>
+        ], [
+            '<ref target="$1">$2</ref>',
+            '<hi rendition="#i">$1</hi>',
+            '<hi rendition="#b">$1</hi>',
+        ], $html);
+
+        return $tei;
+    }
+
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $fname = $input->getArgument('file');
@@ -483,7 +558,7 @@ class ArticleAdjustCommand extends BaseCommand
         // all the data from the admin-database
         $dataFromDb = $this->getDataFromAdminDb($data);
 
-        $xml = $teiHelper->adjustHeader($fname, $dataFromDb);
+        $xml = $teiHelper->adjustHeader($fname, $dataFromDb, [$this, 'plainToTeiTransformer']);
         if (false === $xml) {
             $output->writeln(sprintf('<error>%s could not be loaded</error>', $fname));
 

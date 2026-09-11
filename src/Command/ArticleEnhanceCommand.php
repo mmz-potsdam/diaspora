@@ -69,7 +69,6 @@ class ArticleEnhanceCommand extends BaseCommand
 
             $textRazorApiKey = $textRazorOptions['api-key'];
 
-
             $teiEnhancer = new \App\Utils\TeiEnhancer([
                 'textRazorApiKey' => $textRazorApiKey,
                 'ignore' => [

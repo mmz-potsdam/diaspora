@@ -76,17 +76,15 @@ class ArticleBiblioDbCommand extends BaseCommand
             $teiHelper = new \TeiEditionBundle\Utils\TeiHelper();
 
             $items = $teiHelper->extractBibitems($fname, $this->slugify);
-        }
 
-        if (false === $items) {
-            $output->writeln(sprintf('<error>%s could not be loaded</error>', $fname));
-            if (!is_null($teiHelper)) {
+            if (false === $items) {
+                $output->writeln(sprintf('<error>%s could not be loaded</error>', $fname));
                 foreach ($teiHelper->getErrors() as $error) {
                     $output->writeln(sprintf('<error>  %s</error>', trim($error->message)));
                 }
-            }
 
-            return Command::FAILURE;
+                return Command::FAILURE;
+            }
         }
 
         if ($input->getOption('update') || $input->getOption('insert-missing')) {

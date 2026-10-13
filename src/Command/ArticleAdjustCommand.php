@@ -246,13 +246,11 @@ class ArticleAdjustCommand extends BaseCommand
                         ];
                     }
 
-                    if (!is_null($identifier)) {
-                        if (!array_key_exists('coverage', $data)) {
-                            $data['coverage'] = [];
-                        }
-
-                        $data['coverage'][] = $identifier;
+                    if (!array_key_exists('coverage', $data)) {
+                        $data['coverage'] = [];
                     }
+
+                    $data['coverage'][] = $identifier;
                 }
 
                 if (!empty($result['tags'])) {
@@ -505,7 +503,7 @@ class ArticleAdjustCommand extends BaseCommand
             '<hi rendition="#b">$1</hi>',
         ], $html);
 
-        return $tei;
+        return $tei; // @phpstan-ignore return.type
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int

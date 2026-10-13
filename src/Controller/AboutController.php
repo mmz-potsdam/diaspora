@@ -41,7 +41,7 @@ class AboutController extends \TeiEditionBundle\Controller\RenderTeiController
             if (empty($id)) {
                 $adjusted = true;
                 $id = 'section-' . $i;
-                $node->getNode(0)->setAttribute('id', $id);
+                $node->getNode(0)->setAttribute('id', $id); // @phpstan-ignore method.notFound (we query for \DOMElement)
             }
 
             return [

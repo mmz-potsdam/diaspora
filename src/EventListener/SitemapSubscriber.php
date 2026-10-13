@@ -6,13 +6,11 @@ namespace App\EventListener;
  * See https://github.com/prestaconcept/PrestaSitemapBundle/blob/master/Resources/doc/4-dynamic-routes-usage.md
  */
 
-use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Routing\RouterInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Doctrine\ORM\EntityManagerInterface;
-use Cocur\Slugify\SlugifyInterface;
 use Presta\SitemapBundle\Event\SitemapPopulateEvent;
 use Presta\SitemapBundle\Sitemap\Url\UrlConcrete;
 
@@ -29,43 +27,23 @@ class SitemapSubscriber implements EventSubscriberInterface
     private $router;
 
     /**
-     * @var UrlGeneratorInterface
-     */
-    private $urlGenerator;
-
-    /**
      * @var TranslatorInterface
      */
     private $translator;
 
     /**
-     * @var SlugifyInterface
-     */
-    private $slugify;
-
-    /**
-     * @var ParameterBagInterface
-     */
-    private $params;
-
-    /**
-     * @param UrlGeneratorInterface $urlGenerator
      * @param EntityManagerInterface $entityManager
+     * @param RouterInterface $router
+     * @param TranslatorInterface $translator
      */
     public function __construct(
         EntityManagerInterface $entityManager,
         RouterInterface $router,
-        UrlGeneratorInterface $urlGenerator,
-        TranslatorInterface $translator,
-        SlugifyInterface $slugify,
-        ParameterBagInterface $params
+        TranslatorInterface $translator
     ) {
         $this->entityManager = $entityManager;
         $this->router = $router;
-        $this->urlGenerator = $urlGenerator;
         $this->translator = $translator;
-        $this->slugify = $slugify;
-        $this->params = $params;
     }
 
     /**

@@ -8,9 +8,7 @@ namespace App\Menu;
 
 use Knp\Menu\FactoryInterface;
 use Knp\Menu\ItemInterface;
-use Novaway\Bundle\FeatureFlagBundle\Manager\FeatureManager;
 use Symfony\Component\HttpFoundation\RequestStack;
-use Symfony\Component\Routing\RouterInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 class Builder
@@ -18,30 +16,22 @@ class Builder
     private $factory;
     private $translator;
     private $requestStack;
-    private $router;
-    private $featureManager;
 
     /**
      * @param FactoryInterface $factory
      * @param TranslatorInterface $translator
      * @param RequestStack $requestStack
-     * @param RouterInterface $router
-     * @param FeatureManager|null $featureManager
      *
      * Add any other dependency you need
      */
     public function __construct(
         FactoryInterface $factory,
         TranslatorInterface $translator,
-        RequestStack $requestStack,
-        RouterInterface $router,
-        ?FeatureManager $featureManager = null
+        RequestStack $requestStack
     ) {
         $this->factory = $factory;
         $this->translator = $translator;
         $this->requestStack = $requestStack;
-        $this->router = $router;
-        $this->featureManager = $featureManager;
     }
 
     public function createTopMenu(array $options): ItemInterface

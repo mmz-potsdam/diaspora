@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "56cf530568ebde528a11dc44af561365",
+    "content-hash": "94501a6bbcacb1ad8fff93e6a5f46541",
     "packages": [
         {
             "name": "armin/scssphp-bundle",
@@ -1977,64 +1977,6 @@
             "time": "2020-11-27T09:00:35+00:00"
         },
         {
-            "name": "gjuric/i18n-routing-bundle",
-            "version": "dev-php-file-loader",
-            "target-dir": "JMS/I18nRoutingBundle",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/burki/JMSI18nRoutingBundle.git",
-                "reference": "4a84ab31680e4653c6aa177ea2f4e2e256aea68a"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/burki/JMSI18nRoutingBundle/zipball/4a84ab31680e4653c6aa177ea2f4e2e256aea68a",
-                "reference": "4a84ab31680e4653c6aa177ea2f4e2e256aea68a",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=8.1",
-                "symfony/framework-bundle": ">=4.4"
-            },
-            "require-dev": {
-                "phpunit/phpunit": "^8.0|^9.0",
-                "sensio/framework-extra-bundle": "*",
-                "symfony/symfony": "^4.4|^5.0|^6.0"
-            },
-            "suggest": {
-                "jms/translation-bundle": "If you want to use the RouteTranslation extractor"
-            },
-            "type": "symfony-bundle",
-            "autoload": {
-                "psr-0": {
-                    "JMS\\I18nRoutingBundle": ""
-                }
-            },
-            "license": [
-                "Apache-2.0"
-            ],
-            "authors": [
-                {
-                    "name": "Johannes M. Schmitt",
-                    "email": "schmittjoh@gmail.com"
-                },
-                {
-                    "name": "Albert Casademont",
-                    "email": "albertcasademont@gmail.com"
-                }
-            ],
-            "description": "This bundle allows you to create i18n routes.",
-            "homepage": "http://jmsyst.com/bundles/JMSI18nRoutingBundle",
-            "keywords": [
-                "multilanguage",
-                "routing",
-                "translation"
-            ],
-            "support": {
-                "source": "https://github.com/burki/JMSI18nRoutingBundle/tree/php-file-loader"
-            },
-            "time": "2026-02-23T06:59:10+00:00"
-        },
-        {
             "name": "gmo/iso-639",
             "version": "dev-master",
             "source": {
@@ -2982,6 +2924,65 @@
             },
             "time": "2026-11-13T15:26:53+00:00",
             "published-time": "2026-11-17T15:00:30+00:00"
+        },
+        {
+            "name": "jms/i18n-routing-bundle",
+            "version": "dev-master",
+            "target-dir": "JMS/I18nRoutingBundle",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/brain-appeal/JMSI18nRoutingBundle.git",
+                "reference": "4c7c2e8daa498e5e6de4a3b2ed2c7a7131ede7af"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/brain-appeal/JMSI18nRoutingBundle/zipball/4c7c2e8daa498e5e6de4a3b2ed2c7a7131ede7af",
+                "reference": "4c7c2e8daa498e5e6de4a3b2ed2c7a7131ede7af",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.1",
+                "symfony/framework-bundle": "^7.4|^8.0"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^8.0|^9.0",
+                "sensio/framework-extra-bundle": "*",
+                "symfony/symfony": "^7.4|^8.0"
+            },
+            "suggest": {
+                "jms/translation-bundle": "If you want to use the RouteTranslation extractor"
+            },
+            "default-branch": true,
+            "type": "symfony-bundle",
+            "autoload": {
+                "psr-0": {
+                    "JMS\\I18nRoutingBundle": ""
+                }
+            },
+            "license": [
+                "Apache-2.0"
+            ],
+            "authors": [
+                {
+                    "name": "Johannes M. Schmitt",
+                    "email": "schmittjoh@gmail.com"
+                },
+                {
+                    "name": "Albert Casademont",
+                    "email": "albertcasademont@gmail.com"
+                }
+            ],
+            "description": "This bundle allows you to create i18n routes.",
+            "homepage": "http://jmsyst.com/bundles/JMSI18nRoutingBundle",
+            "keywords": [
+                "multilanguage",
+                "routing",
+                "translation"
+            ],
+            "support": {
+                "source": "https://github.com/brain-appeal/JMSI18nRoutingBundle/tree/master"
+            },
+            "time": "2026-11-11T14:46:12+00:00"
         },
         {
             "name": "jms/translation-bundle",
@@ -14180,12 +14181,6 @@
     ],
     "aliases": [
         {
-            "package": "gjuric/i18n-routing-bundle",
-            "version": "dev-php-file-loader",
-            "alias": "3.2.99",
-            "alias_normalized": "3.2.99.0"
-        },
-        {
             "package": "gmo/iso-639",
             "version": "9999999-dev",
             "alias": "1.0",
@@ -14201,9 +14196,9 @@
     "minimum-stability": "dev",
     "stability-flags": {
         "armin/scssphp-bundle": 20,
-        "gjuric/i18n-routing-bundle": 20,
         "gmo/iso-639": 20,
         "igdj/tei-edition-bundle": 20,
+        "jms/i18n-routing-bundle": 20,
         "jms/translation-bundle": 20,
         "mmz-potsdam/minimal-mark": 20,
         "textrazor/textrazor-php": 20,

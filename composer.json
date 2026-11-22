@@ -69,7 +69,7 @@
         },
         {
             "type": "vcs",
-            "url": "https://github.com/burki/JMSI18nRoutingBundle"
+            "url": "https://github.com/brain-appeal/JMSI18nRoutingBundle"
         },
         {
             "type": "vcs",
@@ -98,9 +98,9 @@
         "ext-iconv": "*",
         "ext-intl": "*",
         "armin/scssphp-bundle": "dev-master",
-        "gjuric/i18n-routing-bundle": "dev-php-file-loader as 3.2.99",
         "gmo/iso-639": "dev-master#4834357 as 1.0",
         "igdj/tei-edition-bundle": "dev-bundle-configuration",
+        "jms/i18n-routing-bundle": "dev-master",
         "jms/translation-bundle": "dev-symfony-8 as 2.7.99",
         "mmz-potsdam/minimal-mark": "dev-master",
         "novaway/feature-flag-bundle": "^3.0",

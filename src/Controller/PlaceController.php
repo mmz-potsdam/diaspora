@@ -52,7 +52,7 @@ class PlaceController extends \TeiEditionBundle\Controller\PlaceController
             $articles = [];
         }
         else {
-            $mode = str_replace('place-map-', '', $request->get('caller'));
+            $mode = str_replace('place-map-', '', $request->query->get('caller'));
             if ('landmark' != $mode) {
                 // force mentioned places for the moment
                 $mode = 'mentioned';
@@ -81,7 +81,7 @@ class PlaceController extends \TeiEditionBundle\Controller\PlaceController
                 ->innerJoin('A.landmarkReferences', 'AL')
                 ->innerJoin('AL.landmark', 'P');
 
-                $geo = $request->get('geo');
+                $geo = $request->query->get('geo');
                 if (!empty($geo)) {
                     $qb->andWhere('P.geo = :geo')
                         ->setParameter('geo', $geo)

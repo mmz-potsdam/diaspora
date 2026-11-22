@@ -73,7 +73,7 @@ class AboutController extends \TeiEditionBundle\Controller\RenderTeiController
         $template,
         $title = null
     ) {
-        $route = $request->get('_route');
+        $route = $request->attributes->get('_route');
         $locale = $request->getLocale();
         $fnameTei = $route . '.' . $locale . '.xml';
 

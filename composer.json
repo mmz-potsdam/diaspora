@@ -73,6 +73,10 @@
         },
         {
             "type": "vcs",
+            "url": "https://github.com/mleczakm/feature-flag-bundle"
+        },
+        {
+            "type": "vcs",
             "url": "https://github.com/burki/scssphp-bundle"
         },
         {
@@ -103,7 +107,7 @@
         "jms/i18n-routing-bundle": "dev-master",
         "jms/translation-bundle": "dev-symfony-8 as 2.7.99",
         "mmz-potsdam/minimal-mark": "dev-master",
-        "novaway/feature-flag-bundle": "^3.0",
+        "novaway/feature-flag-bundle": "dev-master#2279289 as 3.1",
         "presta/sitemap-bundle": "^4.3",
         "symfony/apache-pack": "^1.0",
         "symfony/dotenv": "7.4.*",

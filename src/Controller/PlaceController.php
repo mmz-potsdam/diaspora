@@ -91,7 +91,7 @@ class PlaceController extends \TeiEditionBundle\Controller\PlaceController
             else {
                 $qb->innerJoin('A.contentLocation', 'P');
 
-                $geo = $request->get('geo');
+                $geo = $request->query->get('geo');
                 if (!empty($geo)) {
                     $qb->andWhere('A.geo = :geo OR (A.geo IS NULL AND P.geo = :geo)')
                         ->setParameter('geo', $geo)

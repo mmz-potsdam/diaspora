@@ -76,7 +76,7 @@ class PlaceController extends \TeiEditionBundle\Controller\PlaceController
                 ->innerJoin('A.placeReferences', 'AP')
                 ->innerJoin('AP.place', 'P');
             }
-            else if ('landmark' == $mode) {
+            else if ('landmark' == $mode) { // @phpstan-ignore equal.alwaysTrue
                 $qb
                 ->innerJoin('A.landmarkReferences', 'AL')
                 ->innerJoin('AL.landmark', 'P');

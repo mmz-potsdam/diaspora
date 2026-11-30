@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2347d8d8f33fefa0728cec9cd8945d1f",
+    "content-hash": "c8cf648caca33059c5d004f3f8fffafb",
     "packages": [
         {
             "name": "armin/scssphp-bundle",
@@ -370,16 +370,16 @@
         },
         {
             "name": "citation-style-language/locales",
-            "version": "v0.0.106",
+            "version": "v0.0.107",
             "source": {
                 "type": "git",
                 "url": "https://github.com/citation-style-language/locales.git",
-                "reference": "8bef426f89f38c0789223c50e53ec2197bc50bb3"
+                "reference": "21a175a1d84cc1792dd73f5a627de004fba5b207"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/citation-style-language/locales/zipball/8bef426f89f38c0789223c50e53ec2197bc50bb3",
-                "reference": "8bef426f89f38c0789223c50e53ec2197bc50bb3",
+                "url": "https://api.github.com/repos/citation-style-language/locales/zipball/21a175a1d84cc1792dd73f5a627de004fba5b207",
+                "reference": "21a175a1d84cc1792dd73f5a627de004fba5b207",
                 "shasum": ""
             },
             "type": "library",
@@ -402,7 +402,7 @@
             "homepage": "http://citationstyles.org/",
             "support": {
                 "issues": "https://github.com/citation-style-language/locales/issues",
-                "source": "https://github.com/citation-style-language/locales/tree/v0.0.106"
+                "source": "https://github.com/citation-style-language/locales/tree/v0.0.107"
             },
             "funding": [
                 {
@@ -410,8 +410,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-20T06:23:15+00:00",
-            "published-time": "2026-10-31T14:32:23+00:00"
+            "time": "2026-11-18T07:42:05+00:00",
+            "published-time": "2026-11-28T14:51:48+00:00"
         },
         {
             "name": "citation-style-language/styles",
@@ -1730,22 +1730,22 @@
         },
         {
             "name": "fluentdom/fluentdom",
-            "version": "dev-main",
+            "version": "dev-refactor/php8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/burki/FluentDOM.git",
-                "reference": "df3dd6283397a76f27164cfabbcf28e0f8e12406"
+                "reference": "9e1b5e310921f048dce117928cc45a89522f4fc1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/burki/FluentDOM/zipball/df3dd6283397a76f27164cfabbcf28e0f8e12406",
-                "reference": "df3dd6283397a76f27164cfabbcf28e0f8e12406",
+                "url": "https://api.github.com/repos/burki/FluentDOM/zipball/9e1b5e310921f048dce117928cc45a89522f4fc1",
+                "reference": "9e1b5e310921f048dce117928cc45a89522f4fc1",
                 "shasum": ""
             },
             "require": {
                 "ext-dom": "*",
                 "ext-libxml": "*",
-                "php": "~7.2 || ~8.0"
+                "php": "~8.0"
             },
             "require-dev": {
                 "ext-simplexml": "*",
@@ -1756,7 +1756,8 @@
                 "ext-json": "JSON support, needed for several loaders/serializers",
                 "ext-xmlreader": "XMLReader, XML pull parser, read large XMLs",
                 "ext-xmlwriter": "XMLWriter, Write large XMLs",
-                "fluentdom/css-selector": "Allows to use css selectors."
+                "fluentdom/css-selector": "Allows to use css selectors.",
+                "simplexml": "SimpleXML, to use SimpleXML loader"
             },
             "type": "library",
             "autoload": {
@@ -1777,7 +1778,7 @@
                 }
             ],
             "description": "A fluent api for the php dom extension.",
-            "homepage": "http://fluentdom.org",
+            "homepage": "https://thomas.weinert.info/FluentDOM",
             "keywords": [
                 "dom",
                 "jquery",
@@ -1787,9 +1788,9 @@
                 "xpath"
             ],
             "support": {
-                "source": "https://github.com/burki/FluentDOM/tree/main"
+                "source": "https://github.com/burki/FluentDOM/tree/refactor/php8"
             },
-            "time": "2026-03-15T20:37:40+00:00"
+            "time": "2026-11-30T17:38:58+00:00"
         },
         {
             "name": "gedmo/doctrine-extensions",
@@ -2500,12 +2501,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/burki/tei-edition-bundle.git",
-                "reference": "761d334de6759ce7ab5e241a50f5b07647e8477c"
+                "reference": "b108867ac02268631e13664a31ef3a96c8ceca53"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/burki/tei-edition-bundle/zipball/761d334de6759ce7ab5e241a50f5b07647e8477c",
-                "reference": "761d334de6759ce7ab5e241a50f5b07647e8477c",
+                "url": "https://api.github.com/repos/burki/tei-edition-bundle/zipball/b108867ac02268631e13664a31ef3a96c8ceca53",
+                "reference": "b108867ac02268631e13664a31ef3a96c8ceca53",
                 "shasum": ""
             },
             "require": {
@@ -2589,7 +2590,7 @@
             "support": {
                 "source": "https://github.com/burki/tei-edition-bundle/tree/bundle-configuration"
             },
-            "time": "2026-11-27T08:28:48+00:00"
+            "time": "2026-11-30T15:50:30+00:00"
         },
         {
             "name": "illuminate/collections",
@@ -4719,16 +4720,16 @@
         },
         {
             "name": "nikic/php-parser",
-            "version": "v5.9.0",
+            "version": "v5.10.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nikic/PHP-Parser.git",
-                "reference": "9e33da9553fe7786f0962b35f4e4ecf01be89def"
+                "reference": "95d3450d7b8421795182fb4e310aa3c949423fa7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nikic/PHP-Parser/zipball/9e33da9553fe7786f0962b35f4e4ecf01be89def",
-                "reference": "9e33da9553fe7786f0962b35f4e4ecf01be89def",
+                "url": "https://api.github.com/repos/nikic/PHP-Parser/zipball/95d3450d7b8421795182fb4e310aa3c949423fa7",
+                "reference": "95d3450d7b8421795182fb4e310aa3c949423fa7",
                 "shasum": ""
             },
             "require": {
@@ -4770,10 +4771,10 @@
             ],
             "support": {
                 "issues": "https://github.com/nikic/PHP-Parser/issues",
-                "source": "https://github.com/nikic/PHP-Parser/tree/v5.9.0"
+                "source": "https://github.com/nikic/PHP-Parser/tree/v5.10.0"
             },
-            "time": "2026-09-13T18:51:52+00:00",
-            "published-time": "2026-09-13T18:53:16+00:00"
+            "time": "2026-11-28T17:47:43+00:00",
+            "published-time": "2026-11-28T17:48:41+00:00"
         },
         {
             "name": "novaway/feature-flag-bundle",
@@ -6419,16 +6420,16 @@
         },
         {
             "name": "spatie/simple-excel",
-            "version": "3.11.0",
+            "version": "3.11.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/simple-excel.git",
-                "reference": "84ce5be80ede4e76d20a75875a4e4795c8f02393"
+                "reference": "658f200326c9d8db6a9a4d229775d8f49047e74e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/simple-excel/zipball/84ce5be80ede4e76d20a75875a4e4795c8f02393",
-                "reference": "84ce5be80ede4e76d20a75875a4e4795c8f02393",
+                "url": "https://api.github.com/repos/spatie/simple-excel/zipball/658f200326c9d8db6a9a4d229775d8f49047e74e",
+                "reference": "658f200326c9d8db6a9a4d229775d8f49047e74e",
                 "shasum": ""
             },
             "require": {
@@ -6467,7 +6468,7 @@
                 "spatie"
             ],
             "support": {
-                "source": "https://github.com/spatie/simple-excel/tree/3.11.0"
+                "source": "https://github.com/spatie/simple-excel/tree/3.11.2"
             },
             "funding": [
                 {
@@ -6475,8 +6476,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-19T15:08:46+00:00",
-            "published-time": "2026-10-19T15:09:04+00:00"
+            "time": "2026-11-30T13:59:42+00:00",
+            "published-time": "2026-11-30T14:00:09+00:00"
         },
         {
             "name": "stof/doctrine-extensions-bundle",
@@ -14217,16 +14218,16 @@
     ],
     "aliases": [
         {
+            "package": "fluentdom/fluentdom",
+            "version": "dev-refactor/php8",
+            "alias": "dev-main",
+            "alias_normalized": "dev-main"
+        },
+        {
             "package": "gmo/iso-639",
             "version": "9999999-dev",
             "alias": "1.0",
             "alias_normalized": "1.0.0.0"
-        },
-        {
-            "package": "jms/translation-bundle",
-            "version": "dev-symfony-8",
-            "alias": "2.7.99",
-            "alias_normalized": "2.7.99.0"
         },
         {
             "package": "novaway/feature-flag-bundle",
@@ -14238,10 +14239,10 @@
     "minimum-stability": "dev",
     "stability-flags": {
         "armin/scssphp-bundle": 20,
+        "fluentdom/fluentdom": 20,
         "gmo/iso-639": 20,
         "igdj/tei-edition-bundle": 20,
         "jms/i18n-routing-bundle": 20,
-        "jms/translation-bundle": 20,
         "mmz-potsdam/minimal-mark": 20,
         "novaway/feature-flag-bundle": 20,
         "textrazor/textrazor-php": 20,

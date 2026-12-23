@@ -7,12 +7,59 @@
         <div class="col-12 pt-2 pb-2 p-sm-5">
             <h1><i>{{ 'Bring Your Own Story'|trans }}</i></h1>
             {% if 'de' == app.request.locale %}
-            <h2>Ein Einzigartiges Erinnerungsstück: Sonja Mühlbergers Hochzeitskleid</h2>
+                <h2>Was kann ein einzelner Gegenstand über die Flucht- und Migrationsgeschichte einer Familie erzählen?</h2>
+            {% else %}
+                <h2>What can a single object reveal about a family’s history of flight and migration?</h2>
+            {% endif %}
+
+            {#  Ariel Magnus #}
+            {% if 'de' == app.request.locale %}
+            <h3>Von Hamburg nach Buenos Aires. Ariel Magnus und das Tagebuch seines Großvaters</h3>
+            <p>
+                In diesem persönlichen Interview erzählt Ariel Magnus, geboren 1975 in Buenos Aires, vom Tagebuch seines Großvaters. 1937 floh Heinz Magnus als junger Mann aus Hamburg nach Buenos Aires. Während sein Einleben in Argentinien mit großen Schwierigkeiten verbunden war, fühlt sich sein Enkel Ariel Magnus als Argentinier und Jecke, also als deutscher Jude. Seit einigen Jahren lebt er als Schriftsteller und literarischer Übersetzer in Deutschland, wie auch drei seiner Geschwister. Damit gehört das Land wieder zum Alltag der Familie Magnus, deren Geschichte bis heute von der erzwungenen Emigration des Großvaters und weiterer Familienmitglieder geprägt ist.
+            </p>
+            {% else %}
+            <h3>From Hamburg to Buenos Aires: Ariel Magnus and His Grandfather’s Diary</h3>
+            <p>
+                In this personal interview, Ariel Magnus reflects on his grandfather’s diary and the family history it preserves. His grandfather, Heinz Magnus, fled Hamburg for Buenos Aires in 1937. While settling into life in Argentina came with great difficulties, his grandson Ariel Magnus feels both Argentine and a “Yekke”, a German Jew. For several years, he has lived in Germany as a writer and literary translator, as have three of his siblings. The country has once again become part of the Magnus family‘s everyday life. To this day, their story continues to be shaped by the grandfather’s forced migration and the displacement of other relatives.            </p>
+            {% endif %}
+            <div class="embed-responsive embed-responsive-16by9 mb-4">
+                <video class="embed-responsive-item" preload="metadata" controls poster="{{ app.request.basepath }}/viewer/bring-your-own-story/magnus-tagebuch-poster.jpg" src="{{ app.request.basepath }}/viewer/bring-your-own-story/magnus-tagebuch.mp4" type="video/mp4">
+                    {#% if 'en' == app.request.locale %}
+                    <track
+                        label="English"
+                        kind="subtitles"
+                        srclang="en"
+                        src="{{ app.request.basepath }}/viewer/bring-your-own-story/muehlberger-hochzeitskleid.en.vtt"
+                        default />
+                    {% endif %} #}
+                </video>
+            </div>
+
+            {% if 'de' == app.request.locale %}
+            <p>
+                Autorinnen: Lisa Sophie Gebhard und Verena Kurz<br/>
+                Kamera und Schnitt: Viviane Schottler<br/>
+                Musik: Arnito, <i>Oubliés</i> | Arnito, <i>Sensolas</i><br/>
+                Abbildungen: <i>Centro DIHA</i> (Dokumentationszentrum der deutschsprachigen Immigration in Argentinien), <i>Centro de Documentación e Información sobre Judaísmo Argentino “Marc Turkow” de AMIA</i> (Fotoarchiv des Dokumentations- und Informationszentrums für das argentinische Judentum „Marc Turkow“ der AMIA), Historisches Archiv der Pestalozzi-Schule Buenos Aires, Privatarchiv Ariel Magnus, Privatarchiv <i>Historia de Belgrano</i> (Instagram, <i>@historiadebelgrano</i>), <i>Wikimedia Commons</i>
+            </p>
+            {% else %}
+            <p>
+                Authors: Lisa Sophie Gebhard and Verena Kurz<br/>
+                Camera and Editing: Viviane Schottler<br/>
+                Music: Arnito, <i>Oubliés</i> | Arnito, <i>Sensolas</i><br/>
+                Images: Centro DIHA (Documentation Center of German-Speaking Immigration in Argentina); Centro de Documentación e Información sobre Judaísmo Argentino “Marc Turkow” de AMIA (photo archive of the Documentation and Information Center on Argentine Jewry “Marc Turkow” of the AMIA); Historical Archive of the Pestalozzi School Buenos Aires; private archive of Ariel Magnus; private archive of Historia de Belgrano (Instagram, @historiadebelgrano); Wikimedia Commons
+            </p>
+            {% endif %}
+
+            {#  Sonja Mühlberger #}
+            {% if 'de' == app.request.locale %}
+            <h3>Ein Einzigartiges Erinnerungsstück: Sonja Mühlbergers Hochzeitskleid</h3>
             <p>
                 In diesem persönlichen Interview erzählt Sonja Mühlberger, geboren 1939 in Shanghai als Sonja Krips, die Geschichte ihres Hochzeitskleides. Das Kleid aus chinesischem Brokat setzt sich aus mehreren Erinnerungsschichten zusammen, die auf die besondere Bedeutung ihres Geburtsorts verweisen. Die chinesische Hafenstadt <a href="{{ path('article', { 'slug': 'gjd:article-26'}) }}">Shanghai</a>  zählte zu den letzten Orten, in denen jüdische Flüchtlinge bis 1941 Zuflucht finden konnten – darunter die Eltern von Sonja Mühlberger.
             </p>
             {% else %}
-            <h2>A One-of-a-Kind Memento: Sonja Mühlberger’s Wedding Dress</h2>
+            <h3>A One-of-a-Kind Memento: Sonja Mühlberger’s Wedding Dress</h3>
             <p>
                 In a personal interview, Sonja Mühlberger (née Krips) tells the story of her wedding gown. Mühlberger was born in Shanghai in 1939, and the Chinese brocade of her dress speaks to multiple layers of memory, pointing to the special significance of her birthplace. Until 1941, later than almost anywhere else, the Chinese port city of <a href="{{ path('article', { 'slug': 'gjd:article-26'}) }}">Shanghai</a> remained open to Jewish refugees, including Mühlberger’s parents.
             </p>
@@ -37,13 +84,23 @@
                 Kamera: Frank Vieltorf<br/>
                 Musik: <i>Yaribon</i> – arrangiert von R. Raine-Reusch, M. Denburg und dem <i>Orchid Ensemble</i>, <a href="https://www.orchidensemble.com/">www.orchidensemble.com</a>
             </p>
+            {% else %}
+            <p>
+                Author: Lisa Sophie Gebhard<br/>
+                Editing: Johannes Dittmar<br/>
+                Camera: Frank Vieltorf<br/>
+                Music: <i>Yaribon</i> – arranged by R. Raine-Reusch, M. Denburg, &amp; <i>Orchid Ensemble</i>, <a href="https://www.orchidensemble.com/">www.orchidensemble.com</a>
+            </p>
+            {% endif %}
 
-            <h2>Ihre Erinnerung</h2>
+            {#  Ihre Erinnerung und Forschung #}
+            {% if 'de' == app.request.locale %}
+            <h3>Ihre Erinnerung</h3>
             <p>
                 Möchten auch Sie eine Geschichte zu einem besonderen Objekt teilen, das mit Ihrem Leben oder dem Leben Ihrer Familie in der Diaspora verbunden ist? Dann erzählen Sie uns davon! Wir freuen uns sehr über Ihre Nachricht an <a href="mailto:{{ siteEmail }}?subject=Bring%20Your%20Own%20Story">{{ siteEmail }}</a>.
             </p>
 
-            <h2>Ihre Forschung</h2>
+            <h3>Ihre Forschung</h3>
             <p>
                 Für das Projekt sind wir weiterhin auf der Suche nach Textbeiträgen zu<br/>
                 a) <b>Quellen</b> oder b) <b>historischen Akteurinnen und Akteuren</b>.
@@ -52,19 +109,12 @@
                 Weiterführende Informationen zu diesen beiden Beitragsformaten finden Sie im <a href="https://www.mmz-potsdam.de/aktuelles/meldungen/2023/call-for-proposals-online-quellenportal-geschichte-der-deutsch-juedischen-diaspora" target="_blank">initialen Call for Proposals</a>.
             </p>
             {% else %}
-            <p>
-                Author: Lisa Sophie Gebhard<br/>
-                Editing: Johannes Dittmar<br/>
-                Camera: Frank Vieltorf<br/>
-                Music: <i>Yaribon</i> – arranged by R. Raine-Reusch, M. Denburg, &amp; <i>Orchid Ensemble</i>, <a href="https://www.orchidensemble.com/">www.orchidensemble.com</a>
-            </p>
-
-            <h2>Your Memory</h2>
+            <h3>Your Memory</h3>
             <p>
                 Do you also want to share a story about a special object connected to your or your family’s life in the Diaspora? Then tell us about it! We look forward to hearing from you at <a href="mailto:{{ siteEmail }}?subject=Bring%20Your%20Own%20Story">{{ siteEmail }}</a>.
             </p>
 
-            <h2>Your Research</h2>
+            <h3>Your Research</h3>
             <p>
                 For the project, we are still looking for text contributions on<br/>
                 a) <b>sources</b>, or b) <b>historical figures</b>.
